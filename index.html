@@ -1,434 +1,958 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<meta name="theme-color" content="#5b21b6">
+
+<title>वीडियो कॉल ऐप डाउनलोड करें</title>
+
+<meta name="description"
+content="वीडियो कॉल के लिए ऐप डाउनलोड करें।  बात करना शुरू करें।">
+
 <style>
-.vc-page{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f5f7fb;
-  color:#172033;
-  line-height:1.6;
-  max-width:900px;
-  margin:auto;
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
-.vc-top{
-  background:linear-gradient(135deg,#5b21b6,#7c3aed,#2563eb);
-  color:#fff;
-  text-align:center;
-  padding:34px 15px 48px;
-  border-radius:0 0 20px 20px;
+
+html,body{
+width:100%;
+max-width:100%;
+overflow-x:hidden;
 }
-.vc-top h1{font-size:30px;line-height:1.25;margin:0 0 8px}
-.vc-top p{font-size:15px;margin:0}
-.vc-hero{
-  background:#fff;
-  margin:0 12px 18px;
-  position:relative;
-  border-radius:22px;
-  padding:30px 20px;
-  text-align:center;
-  box-shadow:0 10px 35px rgba(0,0,0,.08);
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.6;
 }
-.vc-logo{
-  width:92px;
-  height:92px;
-  border-radius:24px;
-  background:linear-gradient(135deg,#7c3aed,#2563eb);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin:0 auto 16px;
-  font-size:42px;
+
+.header{
+background:linear-gradient(135deg,#4c1d95,#7c3aed,#2563eb);
+color:#fff;
+text-align:center;
+padding:30px 16px 42px;
 }
-.vc-page h2{
-  font-size:25px;
-  margin:0 0 8px;
+
+.header h1{
+font-size:28px;
+line-height:1.25;
+font-weight:800;
+margin-bottom:8px;
 }
-.vc-hero p{
-  max-width:650px;
-  margin:0 auto 20px;
-  color:#667085;
-  font-size:15px;
+
+.header p{
+font-size:14px;
+opacity:.95;
 }
-.vc-btn{
-  display:block;
-  width:100%;
-  max-width:440px;
-  margin:auto;
-  padding:17px 20px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#16a34a,#22c55e);
-  color:#fff!important;
-  text-decoration:none!important;
-  font-size:19px;
-  font-weight:800;
-  box-shadow:0 8px 22px rgba(22,163,74,.25);
+
+.container{
+width:100%;
+max-width:900px;
+margin:0 auto;
+padding:0 12px 30px;
 }
-.vc-note{
-  font-size:12px;
-  color:#8a8f98;
-  margin-top:10px;
+
+.hero{
+background:#fff;
+margin-top:-20px;
+border-radius:22px;
+padding:28px 18px 25px;
+text-align:center;
+box-shadow:0 10px 35px rgba(0,0,0,.08);
 }
-.vc-quick{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:18px 12px;
+
+.app-logo{
+width:82px;
+height:82px;
+margin:0 auto 15px;
+border-radius:22px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+color:#fff;
+background:linear-gradient(135deg,#7c3aed,#2563eb);
+box-shadow:0 10px 25px rgba(91,33,182,.25);
 }
-.vc-card{
-  background:#fff;
-  border:1px solid #eceef3;
-  border-radius:16px;
-  text-align:center;
-  padding:15px 10px;
+
+.hero h2{
+font-size:25px;
+line-height:1.3;
+margin-bottom:10px;
+color:#111827;
 }
-.vc-card b{display:block;font-size:15px}
-.vc-card span{font-size:12px;color:#7b8190}
-.vc-section{
-  background:#fff;
-  border:1px solid #eceef3;
-  border-radius:16px;
-  padding:25px 20px;
-  margin:18px 12px;
-  box-shadow:0 4px 18px rgba(0,0,0,.04);
+
+.hero-text{
+color:#5f6878;
+font-size:15px;
+max-width:680px;
+margin:0 auto 20px;
 }
-.vc-section p{
-  font-size:14px;
-  color:#596273;
-  margin:0 0 10px;
+
+.highlight{
+color:#5b21b6;
+font-weight:800;
 }
-.vc-feature{
-  display:flex;
-  gap:13px;
-  padding:14px 0;
-  border-bottom:1px solid #edf0f4;
+
+.video-title{
+font-size:18px;
+font-weight:800;
+margin:22px 0 10px;
+color:#172033;
 }
-.vc-feature:last-child{border-bottom:0}
-.vc-icon{
-  min-width:44px;
-  height:44px;
-  border-radius:12px;
-  background:#f1eaff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:21px;
+
+.video-box{
+width:100%;
+max-width:760px;
+margin:0 auto 20px;
+aspect-ratio:16/9;
+background:#111827;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
 }
-.vc-feature h3{
-  font-size:16px;
-  margin:0 0 3px;
+
+.video-box iframe{
+width:100%;
+height:100%;
+border:0;
+display:block;
 }
-.vc-feature p{
-  font-size:13px;
-  margin:0;
+
+.download-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+width:100%;
+max-width:470px;
+min-height:58px;
+margin:0 auto;
+padding:15px 20px;
+border-radius:15px;
+background:linear-gradient(135deg,#16a34a,#22c55e);
+color:#fff!important;
+text-decoration:none!important;
+font-size:19px;
+font-weight:800;
+box-shadow:0 9px 25px rgba(22,163,74,.25);
+transition:.2s ease;
 }
-.vc-step{
-  display:flex;
-  gap:12px;
-  margin:15px 0;
+
+.download-btn:active{
+transform:scale(.98);
 }
-.vc-num{
-  width:32px;
-  height:32px;
-  min-width:32px;
-  border-radius:50%;
-  background:#7c3aed;
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
+
+.download-small{
+display:block;
+margin-top:9px;
+font-size:12px;
+color:#8a8f98;
 }
-.vc-step h3{
-  font-size:15px;
-  margin:0;
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:16px 0;
 }
-.vc-step p{
-  font-size:13px;
-  margin:0;
+
+.info-card{
+background:#fff;
+border:1px solid #e9ebf0;
+border-radius:15px;
+text-align:center;
+padding:14px 7px;
 }
-.vc-cta{
-  background:linear-gradient(135deg,#4c1d95,#6d28d9);
-  color:#fff;
-  text-align:center;
-  padding:32px 20px;
-  border-radius:20px;
-  margin:20px 12px;
+
+.info-card strong{
+display:block;
+font-size:14px;
+color:#202737;
 }
-.vc-cta h2{color:#fff}
-.vc-cta p{
-  font-size:14px;
-  opacity:.92;
-  margin-bottom:18px;
+
+.info-card span{
+display:block;
+font-size:12px;
+color:#7a8290;
+margin-top:2px;
 }
-.vc-cta .vc-btn{
-  background:#fff;
-  color:#5b21b6!important;
-  box-shadow:none;
+
+.section{
+background:#fff;
+border:1px solid #e9ebf0;
+border-radius:18px;
+padding:23px 18px;
+margin:16px 0;
+box-shadow:0 4px 18px rgba(0,0,0,.035);
 }
-.vc-notice{
-  background:#fff8e6;
-  border-left:4px solid #f59e0b;
-  color:#6b5000;
-  padding:15px;
-  border-radius:8px;
-  font-size:13px;
+
+.section h2{
+font-size:21px;
+line-height:1.3;
+margin-bottom:12px;
+color:#172033;
 }
-.vc-faq{
-  border-bottom:1px solid #edf0f4;
-  padding:14px 0;
+
+.section p{
+font-size:14px;
+color:#5c6575;
+margin-bottom:10px;
 }
-.vc-faq:last-child{border-bottom:0}
-.vc-faq h3{
-  font-size:16px;
-  margin:0 0 4px;
+
+.feature{
+display:flex;
+align-items:flex-start;
+gap:12px;
+padding:14px 0;
+border-bottom:1px solid #edf0f4;
 }
-.vc-faq p{
-  font-size:13px;
-  margin:0;
+
+.feature:last-child{
+border-bottom:0;
+padding-bottom:0;
 }
-.vc-footer{
-  background:#111827;
-  color:#cbd5e1;
-  padding:28px 15px;
-  text-align:center;
-  font-size:12px;
-  border-radius:20px 20px 0 0;
+
+.feature-icon{
+width:45px;
+height:45px;
+min-width:45px;
+border-radius:13px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#f1eaff;
+font-size:21px;
 }
-.vc-footer a{
-  color:#fff!important;
-  text-decoration:none!important;
-  margin:0 5px;
+
+.feature h3{
+font-size:15px;
+margin-bottom:2px;
 }
+
+.feature p{
+margin:0;
+font-size:13px;
+}
+
+.step{
+display:flex;
+gap:12px;
+margin:17px 0;
+}
+
+.step-number{
+width:34px;
+height:34px;
+min-width:34px;
+border-radius:50%;
+background:#7c3aed;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:800;
+}
+
+.step h3{
+font-size:15px;
+margin-bottom:2px;
+}
+
+.step p{
+font-size:13px;
+margin:0;
+}
+
+.cta{
+background:linear-gradient(135deg,#4c1d95,#6d28d9);
+color:#fff;
+text-align:center;
+border-radius:20px;
+padding:30px 18px;
+margin:18px 0;
+box-shadow:0 10px 30px rgba(76,29,149,.2);
+}
+
+.cta h2{
+color:#fff;
+font-size:23px;
+margin-bottom:8px;
+}
+
+.cta p{
+font-size:14px;
+opacity:.93;
+margin-bottom:18px;
+}
+
+.cta .download-btn{
+background:#fff;
+color:#5b21b6!important;
+box-shadow:none;
+}
+
+.notice{
+background:#fff8e6;
+border-left:4px solid #f59e0b;
+color:#6b5000;
+border-radius:8px;
+padding:14px;
+font-size:13px;
+}
+
+.faq{
+border-bottom:1px solid #edf0f4;
+padding:14px 0;
+}
+
+.faq:last-child{
+border-bottom:0;
+padding-bottom:0;
+}
+
+.faq h3{
+font-size:15px;
+margin-bottom:4px;
+}
+
+.faq p{
+font-size:13px;
+margin:0;
+}
+
+.footer{
+background:#111827;
+color:#cbd5e1;
+text-align:center;
+padding:27px 15px;
+margin-top:10px;
+font-size:12px;
+}
+
+.footer a{
+color:#fff;
+text-decoration:none;
+margin:0 4px;
+}
+
 @media(max-width:600px){
-  .vc-top h1{font-size:25px}
-  .vc-page h2{font-size:23px}
-  .vc-quick{grid-template-columns:1fr}
-  .vc-section{padding:22px 16px}
+
+.header{
+padding:27px 14px 38px;
 }
+
+.header h1{
+font-size:24px;
+}
+
+.header p{
+font-size:13px;
+}
+
+.container{
+padding-left:10px;
+padding-right:10px;
+}
+
+.hero{
+margin-top:-18px;
+padding:25px 15px 23px;
+}
+
+.app-logo{
+width:76px;
+height:76px;
+font-size:35px;
+}
+
+.hero h2{
+font-size:22px;
+}
+
+.hero-text{
+font-size:14px;
+}
+
+.video-box{
+border-radius:13px;
+}
+
+.download-btn{
+font-size:17px;
+min-height:56px;
+}
+
+.info-grid{
+grid-template-columns:repeat(3,1fr);
+gap:7px;
+}
+
+.info-card{
+padding:12px 4px;
+}
+
+.info-card strong{
+font-size:12px;
+}
+
+.info-card span{
+font-size:11px;
+}
+
+.section{
+padding:21px 15px;
+}
+
+.section h2{
+font-size:20px;
+}
+
+.cta{
+padding:27px 15px;
+}
+
+}
+
+@media(max-width:360px){
+
+.header h1{
+font-size:22px;
+}
+
+.hero h2{
+font-size:20px;
+}
+
+.info-card strong{
+font-size:11px;
+}
+
+.info-card span{
+font-size:10px;
+}
+
+}
+
 </style>
+</head>
 
-<div class="vc-page">
+<body>
 
-  <div class="vc-top">
-    <h1>📱 वीडियो कॉल ऐप डाउनलोड</h1>
-    <p>वीडियो कॉल और वॉइस कॉल के लिए ऐप डाउनलोड करें</p>
-  </div>
 
-  <div class="vc-hero">
+<!-- ==================================================
+     10 POPUP AD CODE SLOTS
+     APNA AD CODE INME PASTE KAREIN
+================================================== -->
 
-    <div class="vc-logo">📹</div>
+<!-- POPUP AD SLOT 1 -->
 
-    <h2>📱 ऐप डाउनलोड करें और वीडियो कॉल पर बात करें!</h2>
 
-    <p>
-      ऐप डाउनलोड करते ही आप अपने दोस्तों और अपनों के साथ
-      <b>वीडियो कॉल और वॉइस कॉल पर आसानी से बात</b> कर सकते हैं।
-      बस नीचे दिए गए बटन पर क्लिक करें, ऐप डाउनलोड करें और
-      इंस्टॉल करके <b>बात करना शुरू करें।</b>
-    </p>
+<!-- POPUP AD SLOT 2 -->
 
-    <a class="vc-btn"
-       href="https://YOUR-DOWNLOAD-LINK.com/app.apk"
-       target="_blank"
-       rel="nofollow noopener">
-       ⬇️ अभी ऐप डाउनलोड करें
-    </a>
 
-    <div class="vc-note">
-      📱 Android • उपलब्ध संस्करण
-    </div>
+<!-- POPUP AD SLOT 3 -->
 
-  </div>
 
-  <div class="vc-quick">
+<!-- POPUP AD SLOT 4 -->
 
-    <div class="vc-card">
-      <b>📦 ऐप</b>
-      <span>उपलब्ध</span>
-    </div>
 
-    <div class="vc-card">
-      <b>📱 प्लेटफॉर्म</b>
-      <span>Android</span>
-    </div>
+<!-- POPUP AD SLOT 5 -->
 
-    <div class="vc-card">
-      <b>🔄 स्थिति</b>
-      <span>उपलब्ध</span>
-    </div>
 
-  </div>
+<!-- POPUP AD SLOT 6 -->
 
-  <div class="vc-section">
 
-    <h2>📲 ये ऐप क्या है?</h2>
+<!-- POPUP AD SLOT 7 -->
 
-    <p>
-      इस ऐप की मदद से आप अपने दोस्तों और अपनों के साथ
-      वीडियो कॉल और वॉइस कॉल के जरिए आसानी से बात कर सकते हैं।
-    </p>
 
-    <p>
-      ऐप डाउनलोड करने के बाद इसे अपने फोन में इंस्टॉल करें
-      और उपलब्ध सुविधाओं का इस्तेमाल करें।
-    </p>
+<!-- POPUP AD SLOT 8 -->
 
-  </div>
 
-  <div class="vc-section">
+<!-- POPUP AD SLOT 9 -->
 
-    <h2>✨ ऐप में क्या मिलेगा?</h2>
 
-    <div class="vc-feature">
-      <div class="vc-icon">📹</div>
-      <div>
-        <h3>वीडियो कॉल</h3>
-        <p>अपनों के साथ वीडियो कॉल पर आसानी से बात करें।</p>
-      </div>
-    </div>
+<!-- POPUP AD SLOT 10 -->
 
-    <div class="vc-feature">
-      <div class="vc-icon">📞</div>
-      <div>
-        <h3>वॉइस कॉल</h3>
-        <p>दोस्तों और अपनों से वॉइस कॉल पर बात करें।</p>
-      </div>
-    </div>
 
-    <div class="vc-feature">
-      <div class="vc-icon">💬</div>
-      <div>
-        <h3>आसानी से जुड़ें</h3>
-        <p>अपने जानने वालों के साथ आसानी से कनेक्ट करें।</p>
-      </div>
-    </div>
+<!-- ================= HEADER ================= -->
 
-    <div class="vc-feature">
-      <div class="vc-icon">⚡</div>
-      <div>
-        <h3>आसान इस्तेमाल</h3>
-        <p>ऐप को इस्तेमाल करना आसान और सीधा रखा गया है।</p>
-      </div>
-    </div>
+<header class="header">
 
-  </div>
+<h1>📱 वीडियो कॉल ऐप डाउनलोड</h1>
 
-  <div class="vc-section">
+<p>
+ऐप डाउनलोड करें और अपनों से वीडियो कॉल पर बात करें
+</p>
 
-    <h2>📥 ऐप डाउनलोड कैसे करें?</h2>
+</header>
 
-    <div class="vc-step">
-      <div class="vc-num">1</div>
-      <div>
-        <h3>डाउनलोड बटन दबाएं</h3>
-        <p>नीचे दिए गए डाउनलोड बटन पर क्लिक करें।</p>
-      </div>
-    </div>
 
-    <div class="vc-step">
-      <div class="vc-num">2</div>
-      <div>
-        <h3>ऐप डाउनलोड होने दें</h3>
-        <p>डाउनलोड पूरा होने तक थोड़ा इंतजार करें।</p>
-      </div>
-    </div>
+<main class="container">
 
-    <div class="vc-step">
-      <div class="vc-num">3</div>
-      <div>
-        <h3>ऐप इंस्टॉल करें</h3>
-        <p>डाउनलोड होने के बाद ऐप को इंस्टॉल करें और इस्तेमाल शुरू करें।</p>
-      </div>
-    </div>
 
-  </div>
+<!-- ================= HERO ================= -->
 
-  <div class="vc-cta">
+<section class="hero">
 
-    <h2>🚀 चलिए, वीडियो कॉल शुरू करते हैं!</h2>
+<div class="app-logo">
+📹
+</div>
 
-    <p>
-      अपने दोस्तों और अपनों से वीडियो कॉल पर बात करने के लिए
-      अभी ऐप डाउनलोड करें।
-    </p>
+<h2>
+📱 ऐप डाउनलोड करें और वीडियो कॉल पर बात करें!
+</h2>
 
-    <a class="vc-btn"
-       href="https://YOUR-DOWNLOAD-LINK.com/app.apk"
-       target="_blank"
-       rel="nofollow noopener">
-       ⬇️ अभी ऐप डाउनलोड करें
-    </a>
+<p class="hero-text">
 
-  </div>
+ऐप डाउनलोड करते ही आप 
+<span class="highlight">
+वीडियो कॉल और वॉइस कॉल पर आसानी से बात
+</span>
+कर सकते हैं।
 
-  <div class="vc-section">
+बस नीचे दिए गए बटन पर क्लिक करें,
+ऐप डाउनलोड करें और इंस्टॉल करके
+<span class="highlight">
+बात करना शुरू करें।
+</span>
 
-    <h2>🔐 जरूरी बात</h2>
+</p>
 
-    <div class="vc-notice">
-      ऐप डाउनलोड करने से पहले डाउनलोड सोर्स को जरूर जांच लें।
-      किसी अनजान या संदिग्ध फाइल को अपने फोन में इंस्टॉल न करें।
-    </div>
 
-  </div>
+<!-- ================= YOUTUBE VIDEO ================= -->
 
-  <div class="vc-section">
+<div class="video-title">
+🎬 ऐप डाउनलोड करने से पहले वीडियो देखें
+</div>
 
-    <h2>❓ अक्सर पूछे जाने वाले सवाल</h2>
+<div class="video-box">
 
-    <div class="vc-faq">
-      <h3>ऐप डाउनलोड कैसे करें?</h3>
-      <p>
-        ऊपर या नीचे दिए गए डाउनलोड बटन पर क्लिक करके ऐप डाउनलोड करें।
-      </p>
-    </div>
+<!--
+==================================================
+YOUTUBE VIDEO LINK YAHAN REPLACE KAREIN
 
-    <div class="vc-faq">
-      <h3>क्या इस ऐप से वीडियो कॉल कर सकते हैं?</h3>
-      <p>
-        हाँ, ऐप में उपलब्ध वीडियो कॉल सुविधा के जरिए आप वीडियो कॉल कर सकते हैं।
-      </p>
-    </div>
+Example:
 
-    <div class="vc-faq">
-      <h3>डाउनलोड बटन काम नहीं कर रहा है?</h3>
-      <p>
-        अपना इंटरनेट कनेक्शन जांचें और डाउनलोड बटन को दोबारा दबाएं।
-      </p>
-    </div>
+https://www.youtube.com/watch?v=AbCd12345
 
-  </div>
+To use:
 
-  <div class="vc-hero">
+https://www.youtube.com/embed/AbCd12345?autoplay=1&mute=1&loop=1&playlist=AbCd12345&controls=1&rel=0
 
-    <h2>📲 तैयार हैं? अभी ऐप डाउनलोड करें</h2>
+==================================================
+-->
 
-    <p>
-      वीडियो कॉल पर अपनों से बात करने के लिए
-      नीचे दिए गए बटन पर क्लिक करें।
-    </p>
-
-    <a class="vc-btn"
-       href="https://YOUR-DOWNLOAD-LINK.com/app.apk"
-       target="_blank"
-       rel="nofollow noopener">
-       ⬇️ ऐप डाउनलोड करें
-    </a>
-
-  </div>
-
-  <div class="vc-footer">
-
-    <p>© 2026 वीडियो कॉल ऐप डाउनलोड</p>
-
-    <p style="margin-top:8px">
-      <a href="#">गोपनीयता नीति</a> |
-      <a href="#">डिस्क्लेमर</a> |
-      <a href="#">संपर्क करें</a>
-    </p>
-
-    <p style="margin-top:10px">
-      यह एक जानकारी देने वाला डाउनलोड पेज है।
-    </p>
-
-  </div>
+<iframe
+src="https://www.youtube.com/embed/https://youtube.com/shorts/AWL2LyNu2NM?si=8LVaeCWrG5MDdPB3?autoplay=1&mute=1&loop=1&playlist=YOUR_VIDEO_ID&controls=1&rel=0"
+title="ऐप डाउनलोड करने का तरीका"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
 
 </div>
+
+
+<!-- ================= FIRST DOWNLOAD BUTTON ================= -->
+
+<a
+class="download-btn"
+href="https://play.google.com/store/apps/details?id=com.imo.android.imoim&pcampaignid=web_share"
+target="_blank"
+rel="nofollow noopener">
+
+⬇️ अभी ऐप डाउनलोड करें
+
+</a>
+
+<span class="download-small">
+📱 Android के लिए उपलब्ध संस्करण
+</span>
+
+</section>
+
+
+<!-- ================= QUICK INFO ================= -->
+
+<div class="info-grid">
+
+<div class="info-card">
+<strong>📦 ऐप</strong>
+<span>उपलब्ध</span>
+</div>
+
+<div class="info-card">
+<strong>📱 प्लेटफॉर्म</strong>
+<span>Android</span>
+</div>
+
+<div class="info-card">
+<strong>⚡ इस्तेमाल</strong>
+<span>आसान</span>
+</div>
+
+</div>
+
+
+<!-- ================= INTRO ================= -->
+
+<section class="section">
+
+<h2>
+📲 ये ऐप किस काम आता है?
+</h2>
+
+<p>
+इस ऐप की मदद से आप अपने दोस्तों और अपनों के साथ
+वीडियो कॉल और वॉइस कॉल के जरिए आसानी से बात कर सकते हैं।
+</p>
+
+<p>
+ऐप डाउनलोड करने के बाद इसे अपने फोन में इंस्टॉल करें
+और उपलब्ध सुविधाओं का इस्तेमाल शुरू करें।
+</p>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="section">
+
+<h2>
+✨ ऐप में क्या मिलेगा?
+</h2>
+
+<div class="feature">
+
+<div class="feature-icon">
+📹
+</div>
+
+<div>
+
+<h3>
+वीडियो कॉल
+</h3>
+
+<p>
+अपनों के साथ वीडियो कॉल पर आसानी से बात करें।
+</p>
+
+</div>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+📞
+</div>
+
+<div>
+
+<h3>
+वॉइस कॉल
+</h3>
+
+<p>
+दोस्तों और अपनों से वॉइस कॉल पर बात करें।
+</p>
+
+</div>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+💬
+</div>
+
+<div>
+
+<h3>
+आसानी से जुड़ें
+</h3>
+
+<p>
+अपने जानने वालों के साथ आसानी से कनेक्ट करें।
+</p>
+
+</div>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+⚡
+</div>
+
+<div>
+
+<h3>
+आसान इस्तेमाल
+</h3>
+
+<p>
+ऐप को इस्तेमाल करना आसान और सीधा रखा गया है।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= HOW TO DOWNLOAD ================= -->
+
+<section class="section">
+
+<h2>
+📥 ऐप डाउनलोड कैसे करें?
+</h2>
+
+<div class="step">
+
+<div class="step-number">
+1
+</div>
+
+<div>
+
+<h3>
+डाउनलोड बटन दबाएं
+</h3>
+
+<p>
+नीचे दिए गए डाउनलोड बटन पर क्लिक करें।
+</p>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+2
+</div>
+
+<div>
+
+<h3>
+ऐप डाउनलोड होने दें
+</h3>
+
+<p>
+डाउनलोड पेज खुलने के बाद इंस्टॉल का विकल्प चुनें।
+</p>
+
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+3
+</div>
+
+<div>
+
+<h3>
+ऐप इंस्टॉल करें
+</h3>
+
+<p>
+ऐप इंस्टॉल करने के बाद इस्तेमाल शुरू करें।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+<h2>
+🚀 चलिए, वीडियो कॉल शुरू करते हैं!
+</h2>
+
+<p>
+अपने दोस्तों और अपनों से वीडियो कॉल पर बात करने के लिए
+अभी ऐप डाउनलोड करें।
+</p>
+
+<a
+class="download-btn"
+href="https://play.google.com/store/apps/details?id=com.imo.android.imoim&pcampaignid=web_share"
+target="_blank"
+rel="nofollow noopener">
+
+⬇️ अभी ऐप डाउनलोड करें
+
+</a>
+
+</section>
+
+
+<!-- ================= IMPORTANT ================= -->
+
+<section class="section">
+
+<h2>
+🔐 जरूरी बात
+</h2>
+
+<div class="notice">
+
+ऐप डाउनलोड करने से पहले डाउनलोड सोर्स को जरूर जांच लें।
+किसी अनजान या संदिग्ध फाइल को अपने फोन में इंस्टॉल न करें।
+
+</div>
+
+</section>
+
+
+<!-- ================= FAQ ================= -->
+
+<section class="section">
+
+<h2>
+❓ अक्सर पूछे जाने वाले सवाल
+</h2>
+
+
+<div class="faq">
+
+<h3>
+ऐप डाउनलोड कैसे करें?
+</h3>
+
+<p>
+ऊपर या नीचे दिए गए डाउनलोड बटन पर क्लिक करके
+ऐप के Google Play Store पेज पर जाएं और वहां से ऐप इंस्टॉल करें।
+</p>
+
+</div>
+
+
+<div class="faq">
+
+<h3>
+क्या इस ऐप से वीडियो कॉल कर सकते हैं?
+</h3>
+
+<p>
+ऐप के उपलब्ध फीचर्स के जरिए आप वीडियो कॉल और वॉइस कॉल
+का इस्तेमाल कर सकते हैं।
+</p>
+
+</div>
+
+
+<div class="faq">
+
+<h3>
+डाउनलोड बटन काम नहीं कर रहा है?
+</h3>
+
+<p>
+अपना इंटरनेट कनेक्शन जांचें और डाउनलोड बटन को
+दोबारा दबाकर कोशिश करें।
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= FINAL CTA ================= -->
+
+<section class="hero">
+
+<h2>
+📲 तैयार हैं? अभी ऐप डाउनलोड करें
+</h2>
+
+<p class="hero-text">
+
+वीडियो कॉल पर अपनों से बात करने के लिए
+नीचे दिए गए बटन पर क्लिक करें।
+
+</p>
+
+<a
+class="download-btn"
+href="https://play.google.com/store/apps/details?id=com.imo.android.imoim&pcampaignid=web_share"
+target="_blank"
+rel="nofollow noopener">
+
+⬇️ ऐप डाउनलोड करें
+
+</a>
+
+</section>
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<p>
+© 2026 वीडियो कॉल ऐप डाउनलोड
+</p>
+
+<p style="margin-top:8px">
+
+<a href="#">
+गोपनीयता नीति
+</a>
+
+|
+
+<a href="#">
+डिस्क्लेमर
+</a>
+
+|
+
+<a href="#">
+संपर्क करें
+</a>
+
+</p>
+
+<p style="margin-top:10px">
+
+यह एक जानकारी देने वाला डाउनलोड पेज है।
+
+</p>
+
+</footer>
+
+
+</body>
+</html>
